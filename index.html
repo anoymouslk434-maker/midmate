@@ -232,8 +232,8 @@
         }
 
         async function getGeminiResponse(userText) {
-            const URL = https://generativelanguage.googleapis.com/v1beta/models/${MODELO}:generateContent?key=${API_KEY};
-            const prompt = isSearchActive ? (Modo Busca Ativo) ${userText} : userText;
+            const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODELO}:generateContent?key=${API_KEY}`;
+            const prompt = isSearchActive ? `(Modo Busca Ativo) ${userText}` : userText;
 
             chatHistory.push({ role: "user", parts: [{ text: prompt }] });
 
@@ -252,7 +252,7 @@
         function streamEffect(text) {
             const msgDiv = document.createElement('div');
             msgDiv.className = 'message assistant';
-            msgDiv.innerHTML = <span class="role-label">Nexu</span><div class="bubble"></div>;
+            msgDiv.innerHTML = `<span class="role-label">Nexu</span><div class="bubble"></div>`;
             chatWindow.appendChild(msgDiv);
             const bubble = msgDiv.querySelector('.bubble');
 
@@ -264,11 +264,11 @@
 
         function appendMessage(role, text) {
             const div = document.createElement('div');
-            div.className = message ${role};
+            div.className = `message ${role}`;
             const content = role === 'assistant' ? marked.parse(text) : text;
             div.innerHTML = role === 'assistant' ?
-                <span class="role-label">Nexu</span><div class="bubble">${content}</div> :
-                <div class="bubble">${content}</div>;
+                `<span class="role-label">Nexu</span><div class="bubble">${content}</div>` :
+                `<div class="bubble">${content}</div>`;
             chatWindow.appendChild(div);
             chatWindow.scrollTop = chatWindow.scrollHeight;
         }
@@ -276,7 +276,7 @@
         function showTyping() {
             const div = document.createElement('div');
             div.className = 'message assistant';
-            div.innerHTML = <span class="role-label">Nexu</span><div class="typing-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>;
+            div.innerHTML = `<span class="role-label">Nexu</span><div class="typing-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
             chatWindow.appendChild(div);
             chatWindow.scrollTop = chatWindow.scrollHeight;
             return div;
